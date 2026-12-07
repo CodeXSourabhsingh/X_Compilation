@@ -164,10 +164,20 @@ For HBB E6V repair:
 ### Required Visual Evidence
 
 - Confirm card showing the human review gate
+  <img width="1284" height="707" alt="image" src="https://github.com/user-attachments/assets/dfebbb15-3065-4f5e-bda3-78401be77b34" />
+
 - Repair-template view showing restore and variant options
+  <img width="852" height="278" alt="Screenshot 2026-12-06 204602" src="https://github.com/user-attachments/assets/70dce877-d07b-48eb-9145-61fb79f1b88d" />
+  
+  <img width="865" height="205" alt="Screenshot 2026-12-06 204541" src="https://github.com/user-attachments/assets/94daf363-87e1-4d29-861e-c302c83e80d0" />
+
 - Final-test summary table
+   <img width="1890" height="391" alt="image" src="https://github.com/user-attachments/assets/e90372a8-6c1a-4752-a55c-480b8b0e4896" />
+
 - Terminal run output for `final_test.py`
-- Displayed test result: **46 passed**
+  <img width="1909" height="761" alt="image" src="https://github.com/user-attachments/assets/140b0430-6c2e-4aae-a54f-ca299e44d991" />
+  
+  <img width="1920" height="837" alt="image" src="https://github.com/user-attachments/assets/80994536-d14a-4f8a-8b7d-96ce9ff0ae69" />
 
 ---
 
@@ -206,14 +216,23 @@ Pipeline Summary
 |---|---:|---|
 | `edge_case.py` | 35 | Guide length, GC flags, numbering, and empty-input handling |
 <img width="1908" height="865" alt="Screenshot 2026-12-01 130712" src="https://github.com/user-attachments/assets/c68cf176-403f-49e0-9195-221f1a94afeb" />
+
 <img width="1916" height="850" alt="image" src="https://github.com/user-attachments/assets/b8653415-801c-4893-9048-6c03f822cf1a" />
 
-
-
 | `fuzz_test.py` | 14 | Random and malformed sequences, clean errors, and no crashes |
+<img width="1920" height="730" alt="image" src="https://github.com/user-attachments/assets/d3ded6bf-82e7-468e-95a3-2bb25047d103" />
+
 | `donor_test.py` | 21 | Repair and variant codons, one-base differences, and residue correctness |
+<img width="1920" height="769" alt="image" src="https://github.com/user-attachments/assets/c6649800-672e-48ad-aa98-beeb0c9dab6c" />
+
 | `final_test.py` | 46 | Full pipeline behavior across five genes |
+<img width="1909" height="761" alt="image" src="https://github.com/user-attachments/assets/140b0430-6c2e-4aae-a54f-ca299e44d991" />
+
+<img width="1920" height="837" alt="image" src="https://github.com/user-attachments/assets/80994536-d14a-4f8a-8b7d-96ce9ff0ae69" />
+
 | `stress_test_1k.py` | 2 | 1,000 synthetic cases with deterministic seed behavior |
+<img width="1907" height="690" alt="image" src="https://github.com/user-attachments/assets/a9d08d04-eccf-467e-ad3e-d6b060623bfc" />
+
 | **Total** | **118** | **Combined test count** |
 
 ### Coverage Scope
@@ -223,6 +242,9 @@ Pipeline Summary
   - `CDP_X.py`
   - `CDP_fixied.py`
 - These modules are the only files included in the stated coverage result.
+
+- <img width="1890" height="391" alt="image" src="https://github.com/user-attachments/assets/d9eadb29-96dc-45e4-9d27-3b246f94a829" />
+
 
 ### Validation Limits
 
