@@ -60,7 +60,16 @@
 
 12. Vision
 
-13. 
+Planned flow
+
+Step What happens
+1. Intake Next.js frontend collects the patient record. Pydantic validation at the API gate.
+2. Molecular CDP runs on the sequence and mutation.
+3. Patient-level NEXUS checks trials, drugs and blood. PGx checks genotype and dosing. Each returns its
+verdict with reasons.
+4. Merge The combined verdict takes the most restrictive result from the engines. Each reason is kept
+with its source engine.
+5. Review A clinician sees all reasons and decides. Nothing is prescribed automatically.
 
 14. About the Architect. Sourabh Singh, Founder and Lead Systems Architect. Self-taught. Builds the pipeline, the tests and the safety checks. Biology and clinical review come from qualified people.
 
