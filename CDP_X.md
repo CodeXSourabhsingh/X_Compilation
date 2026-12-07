@@ -205,6 +205,11 @@ Pipeline Summary
 | File | Tests | What It Checks |
 |---|---:|---|
 | `edge_case.py` | 35 | Guide length, GC flags, numbering, and empty-input handling |
+<img width="1908" height="865" alt="Screenshot 2026-12-01 130712" src="https://github.com/user-attachments/assets/c68cf176-403f-49e0-9195-221f1a94afeb" />
+<img width="1916" height="850" alt="image" src="https://github.com/user-attachments/assets/b8653415-801c-4893-9048-6c03f822cf1a" />
+
+
+
 | `fuzz_test.py` | 14 | Random and malformed sequences, clean errors, and no crashes |
 | `donor_test.py` | 21 | Repair and variant codons, one-base differences, and residue correctness |
 | `final_test.py` | 46 | Full pipeline behavior across five genes |
