@@ -127,6 +127,9 @@ These genes are examples of tested rules and are **not clinical recommendations*
 For HBB E6V repair:
 
 **Result:** `Guide site broken`
+<img width="1268" height="601" alt="image" src="https://github.com/user-attachments/assets/09ba5c9e-cbf3-4e96-982d-08e6535ce446" />
+
+<img width="1237" height="503" alt="image" src="https://github.com/user-attachments/assets/310d7712-4905-486e-aa76-560288469c18" />
 
 ---
 
@@ -160,6 +163,31 @@ For HBB E6V repair:
 - Variant codon
 - Final test summary
 - Terminal output for test execution
+
+<img width="1247" height="784" alt="image" src="https://github.com/user-attachments/assets/332150dc-b60d-433f-8825-ab4e92674071" />
+
+<img width="1230" height="610" alt="image" src="https://github.com/user-attachments/assets/de3fcc06-1557-4a77-b723-4d33d79e1895" />
+
+<img width="1247" height="623" alt="image" src="https://github.com/user-attachments/assets/4c92c9bd-194b-4323-93df-b816ba2cf2c1" />
+
+<img width="1230" height="739" alt="image" src="https://github.com/user-attachments/assets/9a1f8acc-0ad5-4d7c-a2bf-84c86536af6e" />
+
+<img width="1248" height="776" alt="image" src="https://github.com/user-attachments/assets/66cdd999-9cba-4d95-9da1-8e45f23ac2d9" />
+
+<img width="1711" height="247" alt="image" src="https://github.com/user-attachments/assets/fadba52a-55b9-4016-8941-a9fae3bb215e" />
+
+<img width="1255" height="785" alt="image" src="https://github.com/user-attachments/assets/ac31b484-acbc-4d7b-91f7-53f20c976063" />
+
+<img width="1242" height="749" alt="image" src="https://github.com/user-attachments/assets/fbc8b256-fb23-48ff-bb7c-aad8de07335a" />
+
+<img width="1246" height="581" alt="image" src="https://github.com/user-attachments/assets/ee1c9ade-3b01-4c4a-abbe-523b11643cc3" />
+
+<img width="1245" height="580" alt="image" src="https://github.com/user-attachments/assets/35d55e20-9799-4b1e-be0a-c19f695bab2a" />
+<img width="852" height="278" alt="Screenshot 2026-12-06 204602" src="https://github.com/user-attachments/assets/07726a18-c61f-4056-9a6d-a5335938af94" />
+
+<img width="1240" height="459" alt="image" src="https://github.com/user-attachments/assets/20dea87c-1fb0-4635-b6f9-5cd0757463f6" />
+<img width="865" height="205" alt="Screenshot 2026-12-06 204541" src="https://github.com/user-attachments/assets/8602397e-c31a-497f-984f-3fd85d5cf676" />
+
 
 ### Required Visual Evidence
 
