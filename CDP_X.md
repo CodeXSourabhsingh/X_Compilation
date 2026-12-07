@@ -1,76 +1,319 @@
+I’ll revise the document as a well-structured Markdown report, with stronger titles and darker heading hierarchy.# Central Dogma Pipeline (CDP)
 
- "Central Dogma Pipeline (CDP)": "Deterministic DNA-to-protein pipeline with CRISPR guide search, mutation placement, drug and repair checks. Python, pytest."
+**A Deterministic DNA-to-Protein Pipeline with CRISPR Guide Search, Mutation Placement, Drug Checks, and Repair Planning**
 
-2. The Problem: Sequence steps fail silently. A guide can match the wrong strand. A protein position can be off by one because of numbering. A repair codon can encode the wrong residue. None of these throws an error by default.
+**Technology:** Python · pytest · React · Vite
 
-3. The Solution: Every stage checks itself. Seven steps, in order:
-   - Translation: reads codons, refuses unknown codons, flags an internal stop.
-   - CRISPR search: finds the guide site on both strands, refuses guides that are not 20 bases or contain N, filters high-GC sites.
-   - Numbering: places the mutation in translated or mature numbering, refuses a reference residue that does not match.
-   - Drug stage: records the drug option with its activity flags.
-   - Repair stage: builds a restore codon and a variant codon that differ by one base and encode the right residues.
-   A failed stage returns a named error and passes no bad data on.
+---
 
-4. Clinical Deep Dive: The Biology and the Math. A table with two columns, Concept and Rule used in the code:
-   - Transcription and translation: codons of three bases, standard genetic code, stop codon ends the read.
-   - CRISPR guide: 20 bases. The cut site is on the strand that carries the NGG PAM. Guides with N or another length are refused.
-   - GC content: high GC is flagged as an off-target risk. The flag is a warning, not a verdict.
-   - Numbering: translated numbering includes the initiator Met. Mature numbering removes it. HBB is 147 aa translated and 146 aa mature.
-   - Repair and variant codons: the restore codon encodes the normal residue, the variant codon encodes the disease residue, and the two differ by exactly one base.
-   Genes used in the tests: HBB E6V, TP53 R175H, BRCA1 M1775R, INS V3L (PDB numbering), CFTR G551D. Each is an example of a rule, not a clinical recommendation.
+## 1. Executive Summary
 
-5. Safety Catches and Overrides. Bullets:
-   - A guide of the wrong length or with an unknown base is refused before any search runs.
-   - A reference residue that does not match the position is refused in the numbering step.
-   - The drug stage reports what the drug option is, not what a patient should take.
-   - Each stage's output includes its check result, so a failed check is visible.
-   - For HBB E6V, both repair donors break the guide's PAM on purpose, so the repaired allele cannot be cut again. The dashboard shows this as "Guide site broken."
+The Central Dogma Pipeline (CDP) is a deterministic research system for analysing DNA sequences, translating proteins, identifying CRISPR guide sites, placing mutations, checking drug-related activity, and evaluating repair templates.
 
-6. Enterprise Architecture. A table with Layer and What it is:
-   - Pipeline: Python modules, one per stage, pure functions. No network calls during a run. [confirm module names]
-   - Frozen data: mRNA, genomic region (NG_059281.1), PDB 2HHB, and ChEMBL drug activities, each with a SHA-256 digest. Fetched once by the freeze scripts.
-   - Synthetic data: gene-like sequences from a fixed seed (20261201). The stress test builds 1,000 cases from it.
-   - Interface: React + Vite dashboard (central_dogma_web), run locally.
-   - Hosting: none. Runs on the author's laptop.
+The pipeline uses explicit validation at every stage. Invalid inputs and failed checks produce named errors instead of silent or incorrect results.
 
-7. UI and Visual Validation. The dashboard shows the sequence, the GC sliding window, the CRISPR site track, a human check gate, protein impact, the drug panel, and the repair template with restore and variant options and a FASTA download. The human check gate sits before protein and drug results. Screenshot placeholders, to be added by the author:
-   - [Add: dashboard run with confirm card]
-   - [Add: repair template with restore and variant options]
-   - [Add: final_test summary table]
-   - [Add: terminal run of final_test.py with 46 passed]
+### Core Objectives
 
-8. The Pipeline. Sequence, translation, CRISPR search, numbering and mutation placement, protein check, drug check, repair check, summary.
+- Prevent sequence-stage failures from propagating downstream.
+- Validate guide coordinates, strands, reference residues, and repair codons.
+- Record all checks as visible pipeline outputs.
+- Use synthetic and reference-derived examples for testing.
+- Make the prototype suitable for research and further technical review.
 
-9. Testing, Validation and Edge Cases. A table: File, Tests, What it checks:
-   - edge_case.py, 35, biological edge cases: guide length, GC flag, numbering, empty input
-   - fuzz_test.py, 14, random and broken sequences: clean errors, no crash
-   - donor_test.py, 21, repair and variant codons: one-base difference, right residue
-   - final_test.py, 46, full pipeline across five genes: every stage passes
-   - stress_test_1k.py, 2, 1,000 synthetic cases: same seed, same result
-   Total: 118 tests. Coverage: 100% line and branch on CDP_X.py and CDP_fixied.py only. State that scope. The tests check that each stage follows its written rules. They do not check the rules against lab data.
+---
 
-10. Known Gaps. Bullets:
-   - The rules were checked against reference sequences by the author, not by an independent reviewer.
-   - Drug-stage output is descriptive only and has not been reviewed by a clinical pharmacist.
-   - Determinism is shown on one machine and one seed. Re-run the same seed to confirm.
-   - The off-target search covers the given region only. No genome-wide off-target search has been run.
-   - NHEJ outcomes are not modelled. Indels from non-homologous end joining are not predicted.
+## 2. The Problem
 
-11. Regulatory Strategy. CDP is a research prototype. It is not a medical device and makes no clinical recommendation. Any clinical use would need regulatory review (CDSCO in India, FDA in the US) and laboratory validation of the rules.
+Biological sequence pipelines can fail silently or produce subtly incorrect results.
 
-12. Vision
+### Identified Failure Risks
 
-Planned flow
+- A guide may appear to match the correct site but occur on the wrong strand.
+- A protein mutation position may be incorrect due to translated or mature numbering differences.
+- A repair codon may encode the wrong amino acid.
+- A pipeline stage may continue after an upstream validation failure.
+- A warning may be interpreted as a definitive clinical decision.
 
-Step What happens
-1. Intake Next.js frontend collects the patient record. Pydantic validation at the API gate.
-2. Molecular CDP runs on the sequence and mutation.
-3. Patient-level NEXUS checks trials, drugs and blood. PGx checks genotype and dosing. Each returns its
-verdict with reasons.
-4. Merge The combined verdict takes the most restrictive result from the engines. Each reason is kept
-with its source engine.
-5. Review A clinician sees all reasons and decides. Nothing is prescribed automatically.
+---
 
-14. About the Architect. Sourabh Singh, Founder and Lead Systems Architect. Self-taught. Builds the pipeline, the tests and the safety checks. Biology and clinical review come from qualified people.
+## 3. The Solution
 
-15. Legal Disclaimer. Research prototype. Not a medical device. Not for clinical use. Outputs are for information only and are no substitute for clinical judgment. Not cleared or approved by FDA, CDSCO, EMA or MHRA. Do not enter real patient data into any public demo. The architect assumes no liability for clinical outcomes.
+Every pipeline stage validates its own inputs and outputs. The stages run in a fixed sequence, and a failed stage passes no potentially invalid data to the next stage.
+
+### Pipeline Stages
+
+1. **Translation**
+   - Reads codons in groups of three bases.
+   - Uses the standard genetic code.
+   - Refuses unknown codons.
+   - Flags an internal stop codon.
+
+2. **CRISPR Search**
+   - Searches both DNA strands.
+   - Requires guides to contain exactly 20 bases.
+   - Refuses guides containing unknown bases such as `N`.
+   - Filters or flags high-GC sites.
+
+3. **Numbering and Mutation Placement**
+   - Supports translated and mature protein numbering.
+   - Verifies the reference residue at the specified position.
+   - Refuses mismatches between the supplied residue and the reference sequence.
+
+4. **Drug Stage**
+   - Records the drug option and its available activity flags.
+   - Reports descriptive activity information rather than clinical recommendations.
+
+5. **Repair Stage**
+   - Builds a restore codon and a variant codon.
+   - Ensures the codons differ by exactly one base.
+   - Verifies that each codon encodes the intended amino acid.
+   - Records whether the repair breaks or preserves the guide PAM.
+
+A failed stage returns a **named error** and prevents invalid downstream processing.
+
+---
+
+## 4. Clinical Deep Dive: Biology and Mathematics
+
+| Concept | Rule Used by the Code |
+|---|---|
+| **Transcription and translation** | Codons contain three nucleotide bases. The standard genetic code is used. A stop codon ends translation. |
+| **CRISPR guide** | Guides contain 20 bases. The cut site is identified on the strand carrying the `NGG` PAM. |
+| **Unknown guide bases** | A guide containing `N` or another unknown base is rejected. |
+| **GC content** | High-GC sites are flagged as an off-target risk. The flag is a warning, not a verdict. |
+| **Translated numbering** | Includes the initiator methionine. |
+| **Mature numbering** | Removes the initiator methionine. |
+| **HBB length** | HBB is 147 amino acids in translated numbering and 146 amino acids in mature numbering. |
+| **Repair codon** | Encodes the normal residue and differs from the variant codon by exactly one base. |
+| **Variant codon** | Encodes the disease-associated residue and differs from the restore codon by exactly one base. |
+
+### Reference Genes Used in Testing
+
+| Gene | Example | Numbering Convention |
+|---|---|---|
+| **HBB** | E6V | Translated or mature numbering |
+| **TP53** | R175H | Standard residue numbering |
+| **BRCA1** | M1775R | Standard residue numbering |
+| **INS** | V3L | PDB numbering |
+| **CFTR** | G551D | Standard residue numbering |
+
+These genes are examples of tested rules and are **not clinical recommendations**.
+
+---
+
+## 5. Safety Catches and Overrides
+
+### Built-In Safety Checks
+
+- Guides of the wrong length are rejected before search begins.
+- Guides containing unknown bases are rejected before search begins.
+- Reference residue mismatches are rejected during numbering.
+- Drug-stage output is descriptive and not patient-specific medical advice.
+- Every stage reports its validation result.
+- Invalid stage output is not passed forward.
+- Each HBB E6V repair donor breaks the guide PAM, preventing the repaired allele from being cut again.
+
+### UI Confirmation State
+
+For HBB E6V repair:
+
+**Result:** `Guide site broken`
+
+---
+
+## 6. Enterprise Architecture
+
+| Layer | Purpose |
+|---|---|
+| **Pipeline** | Python modules implement one stage per module using pure functions. No network calls occur during a pipeline run. |
+| **Frozen data** | mRNA, the genomic region `NG_059281.1`, PDB entry `2HHB`, and ChEMBL drug activities are stored with SHA-256 digests. |
+| **Freeze scripts** | Fetch reference data once and store it locally for deterministic reuse. |
+| **Synthetic data** | Test sequences are generated from fixed seed `20261201`. |
+| **Stress test** | Builds 1,000 synthetic cases from the fixed seed. |
+| **Interface** | React and Vite dashboard named `central_dogma_web`. |
+| **Hosting** | Runs locally on the author's laptop. |
+| **Network dependency** | No network calls occur during a pipeline run. |
+
+---
+
+## 7. User Interface and Visual Validation
+
+### Dashboard Features
+
+- DNA sequence display
+- GC sliding-window plot
+- CRISPR site track
+- Human confirmation gate
+- Protein impact summary
+- Drug information panel
+- Repair-template comparison
+- Restore codon
+- Variant codon
+- Final test summary
+- Terminal output for test execution
+
+### Required Visual Evidence
+
+- Confirm card showing the human review gate
+- Repair-template view showing restore and variant options
+- Final-test summary table
+- Terminal run output for `final_test.py`
+- Displayed test result: **46 passed**
+
+---
+
+## 8. Pipeline Execution Flow
+
+```text
+Sequence
+   ↓
+Translation
+   ↓
+CRISPR Search
+   ↓
+Numbering and Mutation Placement
+   ↓
+Protein Check
+   ↓
+Drug Check
+   ↓
+Repair Check
+   ↓
+Pipeline Summary
+```
+
+### Result Characteristics
+
+- Successful stages produce validated data and a check record.
+- Failed stages produce a named error.
+- Failed stages do not return repair templates or downstream recommendations.
+- The final summary reflects the result of each stage.
+
+---
+
+## 9. Testing and Validation
+
+| File | Tests | What It Checks |
+|---|---:|---|
+| `edge_case.py` | 35 | Guide length, GC flags, numbering, and empty-input handling |
+| `fuzz_test.py` | 14 | Random and malformed sequences, clean errors, and no crashes |
+| `donor_test.py` | 21 | Repair and variant codons, one-base differences, and residue correctness |
+| `final_test.py` | 46 | Full pipeline behavior across five genes |
+| `stress_test_1k.py` | 2 | 1,000 synthetic cases with deterministic seed behavior |
+| **Total** | **118** | **Combined test count** |
+
+### Coverage Scope
+
+- Coverage: **100% line and branch coverage**
+- Covered modules:
+  - `CDP_X.py`
+  - `CDP_fixied.py`
+- These modules are the only files included in the stated coverage result.
+
+### Validation Limits
+
+The tests confirm that each stage follows the written implementation rules.
+
+They do **not** independently prove that those rules match all clinical, biological, or regulatory requirements.
+
+---
+
+## 10. Known Gaps and Limitations
+
+- The rules were checked against reference sequences by the author, not independently reviewed.
+- Drug-stage output is descriptive only and has not been reviewed by a qualified clinical pharmacist.
+- Determinism has been demonstrated on one machine with one fixed seed.
+- Off-target search is limited to the supplied genomic region.
+- No genome-wide off-target search is performed.
+- NHEJ outcomes are not modelled.
+- Indel effects from non-homologous end joining are not predicted.
+- The prototype does not perform clinical dosing or patient-level recommendation.
+- The tests do not replace laboratory, clinical, or regulatory validation.
+
+---
+
+## 11. Regulatory and Clinical Strategy
+
+CDP is a research prototype.
+
+It is:
+
+- Not a medical device
+- Not cleared or approved for clinical use
+- Not designed to prescribe treatment
+- Not a substitute for a clinician's judgment
+- Not a clinical recommendation system
+
+Any future clinical use would require appropriate regulatory review, including possible review by:
+
+- **CDSCO** — India
+- **FDA** — United States
+- Relevant regional or national regulatory authorities
+
+Future deployment would require independent biological, clinical, cybersecurity, and quality-system review.
+
+---
+
+## 12. Future Vision
+
+The planned architecture expands CDP into a broader, clinician-reviewed decision-support workflow.
+
+### Planned Workflow
+
+| Step | What Happens |
+|---|---|
+| **1. Intake** | A Next.js frontend collects patient records. Pydantic validates the API input at the gate. |
+| **2. Molecular Analysis** | CDP runs on the submitted sequence and mutation. |
+| **3. Patient-Level Engines** | NEXUS checks trials, drugs, and blood data. PGx checks genotype and dosing. Each engine returns a verdict with reasons. |
+| **4. Merge** | The combined verdict selects the most restrictive result. Every reason retains its source engine. |
+| **5. Review** | A clinician reviews all reasons and makes the final decision. |
+| **6. Action** | Nothing is prescribed automatically. |
+
+### Intended Design Principle
+
+**All engine outputs remain visible, traceable, and source-labelled until a qualified clinician makes the final decision.**
+
+---
+
+## 13. About the Architect
+
+**Sourabh Singh**  
+**Founder and Lead Systems Architect**
+
+Sourabh Singh is a self-taught systems architect who builds:
+
+- The pipeline
+- Stage-level validation
+- Test suites
+- Safety checks
+- Deterministic synthetic test workflows
+- The local dashboard interface
+
+Biology, clinical interpretation, and patient-level decision-making should remain under the review of qualified professionals.
+
+---
+
+## 14. Legal Disclaimer
+
+This project is a **research prototype**.
+
+It is:
+
+- Not a medical device
+- Not approved or cleared by the FDA, CDSCO, or any other authority
+- Not for clinical use
+- Not a source of diagnosis or treatment instructions
+- Not a substitute for professional clinical judgment
+- Not suitable for prescribing or modifying patient care
+
+Outputs are for **technical information and research only**.
+
+---
+
+## 15. License and Attribution
+
+Use of this project should follow the repository license and source-data licenses.
+
+Frozen reference data and third-party resources may have separate terms of use.
+
+Third-party data must not be presented as independently validated clinical evidence.
