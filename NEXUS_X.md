@@ -1,4 +1,4 @@
-# NEXUS X1
+
 <h1 style="color:#111827; font-weight:900; letter-spacing:-0.03em; margin-top:1.25rem;"> NEXUS X1</h1>
 
 <p align="center">
@@ -310,7 +310,8 @@ Synthetic patients only, engine path, on a laptop (Core i5-13420H, 8 cores, 16 G
 | 800 concurrent runs on 8 threads | 1.54 s, same answers as sequential |
 | 1,000,000 synthetic patients | 364 s, about 2,745 patients per second |
 
-<img width="1918" height="775" alt="Screenshot 2026-12-12 133613" src="https://github.com/user-attachments/assets/abaf8fe7-037d-45ca-8a13-c28399518946" />
+<img width="1920" height="407" alt="Screenshot 2026-12-11 133043" src="https://github.com/user-attachments/assets/c7d21620-e187-4473-b1bd-75792d81a5c7" />
+
 
 This shows speed and repeatability on synthetic data. It does not show clinical accuracy.
 
@@ -385,11 +386,3 @@ It is:
 Outputs are for **technical information and research only**.
 
 ---
-
-## 13. License and Attribution
-
-Use of this project should follow the repository license and source-data licenses.
-
-Frozen reference data and third-party resources may have separate terms of use.
-
-Third-party data must not be presented as independently validated clinical evidence.
