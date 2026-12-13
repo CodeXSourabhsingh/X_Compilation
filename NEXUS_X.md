@@ -180,23 +180,29 @@ The dashboard is a React front end on top of the FastAPI backend. It has three w
 
 **Single patient.** Enter one case and get the verdict, the reason, the trial, the drug and the sources on one screen.
 
-![Single patient: input form](screenshots/01_single_patient_input.png)
+<img width="1920" height="741" alt="Screenshot 2026-12-13 165655" src="https://github.com/user-attachments/assets/f9b288c3-9857-440e-a6ea-b7059f1806e1" />
 
-![Single patient: verdict and reasons](screenshots/02_single_patient_verdict.png)
+<img width="1911" height="812" alt="Screenshot 2026-12-13 165707" src="https://github.com/user-attachments/assets/79a1ee78-41c1-4737-b9c8-df667f48741d" />
+
+<img width="1819" height="844" alt="Screenshot 2026-12-13 165722" src="https://github.com/user-attachments/assets/2af1ee61-26fb-4236-b495-99fd5ffa3190" />
 
 **Batch processor.** Upload a CSV or PDF list (up to 5,000 patients, 2 MB) and get one report. Rows that fail the input check are named with the reason.
 
-![Batch processor: upload](screenshots/03_batch_upload.png)
+<img width="1629" height="780" alt="Screenshot 2026-12-13 170712" src="https://github.com/user-attachments/assets/d921f193-d404-415a-b806-014e5e80faf5" />
 
-![Batch processor: result report](screenshots/04_batch_report.png)
+<img width="1756" height="788" alt="Screenshot 2026-12-13 170718" src="https://github.com/user-attachments/assets/085b28ce-847b-44d2-948f-0afeacec656d" />
 
-![Batch processor: full section](screenshots/05_batch_processor_section.png)
+<img width="1779" height="827" alt="Screenshot 2026-12-13 171547" src="https://github.com/user-attachments/assets/3cc2cec2-433b-4fd0-be1c-fa831d561a66" />
+
+<img width="1671" height="878" alt="Screenshot 2026-12-13 171740" src="https://github.com/user-attachments/assets/b5d8fd91-74ae-4fd1-b6f2-e79d4c7d1e64" />
+
 
 **Why 5,000 patients per file.** The live demo runs on a free hosting tier, and the 5,000 cap keeps each request inside the free-tier limits. A larger file would use up that allowance and the request would fail. This is a limit of the free demo, not of the engine: the engine itself ran 1,000,000 synthetic patients in the scale test (section 8), and the cap can be raised on a paid deployment.
 
 **Targets.** The published gene and mutation pairs the engine knows about.
 
-![Published targets](screenshots/06_targets.png)
+<img width="1779" height="704" alt="Screenshot 2026-12-13 165554" src="https://github.com/user-attachments/assets/225f83f2-f1c1-4110-8934-9d1ef92136dc" />
+
 
 The interface does the formatting. All decisions are made by the engine.
 
@@ -261,7 +267,8 @@ The 2 skipped tests are platform-dependent checks. One reads open file handles a
 | `nexus_input.py` | 61 | 6 | 90% |
 | **Total** | **717** | **29** | **96%** |
 
-![PyTest result and coverage (terminal)](screenshots/07_pytest_coverage_terminal.png)
+<img width="1884" height="298" alt="Screenshot 2026-12-13 152147" src="https://github.com/user-attachments/assets/02cb5a4f-0897-4f70-844a-fcfdaf1c1a8f" />
+
 
 | Suite | What it proves |
 |---|---|
@@ -293,7 +300,7 @@ Synthetic patients only, engine path, on a laptop (Core i5-13420H, 8 cores, 16 G
 | 800 concurrent runs on 8 threads | 1.54 s, same answers as sequential |
 | 1,000,000 synthetic patients | 364 s, about 2,745 patients per second |
 
-![1,000,000 synthetic patients run (terminal)](screenshots/08_million_patients_terminal.png)
+<img width="1918" height="775" alt="Screenshot 2026-12-12 133613" src="https://github.com/user-attachments/assets/abaf8fe7-037d-45ca-8a13-c28399518946" />
 
 This shows speed and repeatability on synthetic data. It does not show clinical accuracy.
 
