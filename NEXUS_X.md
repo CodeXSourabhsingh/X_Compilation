@@ -349,10 +349,47 @@ Next:
 - [ ] Verify every trial entry on ClinicalTrials.gov
 - [ ] Independent code review under NDA
 
-## 11. Built by
 
-Sourabh, solo builder, self-taught. Built with AI assistance, and verified with tests, frozen data and fingerprints instead of trust.
 
-Looking for a clinician to review the blood ranges and trial entries. If that is you, message me.
+## 11. About the Architect
 
-*Research use only. Decisions belong to the researcher.*
+**Sourabh Singh**  
+**Founder and Lead Systems Architect**
+
+Sourabh Singh is a self-taught systems architect who builds:
+
+- The pipeline
+- Stage-level validation
+- Test suites
+- Safety checks
+- Deterministic synthetic test workflows
+- The local dashboard interface
+
+Biology, clinical interpretation, and patient-level decision-making should remain under the review of qualified professionals.
+
+---
+
+## 12. Legal Disclaimer
+
+This project is a **research prototype**.
+
+It is:
+
+- Not a medical device
+- Not approved or cleared by the FDA, CDSCO, or any other authority
+- Not for clinical use
+- Not a source of diagnosis or treatment instructions
+- Not a substitute for professional clinical judgment
+- Not suitable for prescribing or modifying patient care
+
+Outputs are for **technical information and research only**.
+
+---
+
+## 13. License and Attribution
+
+Use of this project should follow the repository license and source-data licenses.
+
+Frozen reference data and third-party resources may have separate terms of use.
+
+Third-party data must not be presented as independently validated clinical evidence.
