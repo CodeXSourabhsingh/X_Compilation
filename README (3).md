@@ -133,15 +133,18 @@ PRISM-X does not model biology. It screens numbers. This section says what the n
 
 ## 5. The interface
 
-A React front end on top of the FastAPI back end. The user logs in, uploads a CSV, picks a method, types the placeholder codes, and sees the result.
+<img width="1790" height="850" alt="image" src="https://github.com/user-attachments/assets/077b9aaf-8c96-4f1c-ae21-a6ad4888dda3" />
 
-PASTE SCREENSHOT HERE: login and upload form (method choice, placeholder codes box)
+<img width="1782" height="815" alt="image" src="https://github.com/user-attachments/assets/55aafdae-9974-4f6a-a41b-da6be0f158ec" />
 
-PASTE SCREENSHOT HERE: result summary (counts, cutoffs used, flagged list)
+<img width="1741" height="825" alt="image" src="https://github.com/user-attachments/assets/2342cf1f-e71d-46ab-81b6-189980056b75" />
 
-PASTE SCREENSHOT HERE: per group result with Not scored cohorts
+<img width="1719" height="797" alt="image" src="https://github.com/user-attachments/assets/f9851ba7-7618-470f-ace9-cd0c322388d2" />
 
-PASTE SCREENSHOT HERE: Excel / CSV download
+<img width="1909" height="718" alt="image" src="https://github.com/user-attachments/assets/5bf0383f-6083-42bd-9eb3-769a6c1d43c9" />
+
+<img width="1750" height="587" alt="image" src="https://github.com/user-attachments/assets/38dbc495-77c9-4440-be41-afc17e352cbe" />
+
 
 The interface has a dark and a light theme (toggle in the header). It does the formatting. All flagging is done by the engine.
 
@@ -207,15 +210,14 @@ python -m pytest -q
 78 passed
 ```
 
-PASTE SCREENSHOT HERE: pytest run
-
 **Coverage.** 100% line coverage on the four product files (`PRISM_x_engine.py`, `main.py`, `prism_auth.py`, `prism_methods.py`): 486 statements, 0 missed. This is line coverage only. Branch coverage has not been measured.
 
 ```
 python -m pytest --cov=PRISM_x_engine --cov=main --cov=prism_auth --cov=prism_methods --cov-report=term-missing -q
 ```
 
-PASTE SCREENSHOT HERE: coverage report
+<img width="1266" height="364" alt="image" src="https://github.com/user-attachments/assets/5fd296ff-7e18-40e0-9c49-4c5f45984e1f" />
+
 
 **What the tests prove:**
 
@@ -270,13 +272,14 @@ PRISM-X was run on a real public file, with the flag counts compared with an ind
 
 All three counts match exactly.
 
-PASTE SCREENSHOT HERE: standard result on the public file
+<img width="1747" height="830" alt="image" src="https://github.com/user-attachments/assets/8c1ef68a-85fa-43cf-8d6b-c00b3d6cc8e7" />
 
-PASTE SCREENSHOT HERE: robust result on the public file
+<img width="1739" height="826" alt="image" src="https://github.com/user-attachments/assets/95a11415-056a-4636-9fcf-6b3015a90030" />
 
-PASTE SCREENSHOT HERE: per group result on the public file
+<img width="1758" height="835" alt="image" src="https://github.com/user-attachments/assets/1b4b5403-5eb8-4fb6-9f6c-8abe141bada8" />
 
-PASTE SCREENSHOT HERE: terminal output of make_prism_public_input.py (independent counts)
+<img width="1901" height="319" alt="image" src="https://github.com/user-attachments/assets/6721f78a-6713-44f1-b5d1-72049c5fe1fa" />
+
 
 **What this shows and does not show.**
 
@@ -324,16 +327,6 @@ PRISM-X is the screening engine of the X series, and it answers one question.
 - **Benchmarks are from one machine.** The demo runs on free tiers with size limits.
 - **Not a substitute for a validated statistical analysis.** For final regulated analysis an established, validated tool remains the right choice.
 - Synthetic and public de-identified data only. Research prototype, not a medical device.
-
-Next:
-
-- [ ] Review of the cutoffs and the method choice by a statistician or a biostatistician
-- [ ] Clinician or data-team feedback on how the flags are shown
-- [ ] Try it on a de-identified real file, with permission
-- [ ] Optional cutoff setting and optional log transform for skewed biomarkers, after feedback
-- [x] Report test coverage (100% line coverage on the four product files; branch coverage not yet measured)
-- [x] Run on a public dataset, with counts compared with an independent calculation (section 7.2)
-- [ ] Independent code review under NDA
 
 ## 11. About the Architect
 
