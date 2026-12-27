@@ -150,7 +150,10 @@ PRISM-X does not model biology. It screens numbers. This section says what the n
 
 The interface has a dark and a light theme (toggle in the header). It does the formatting. All flagging is done by the engine.
 
-PASTE SCREENSHOT HERE: dark theme and light theme side by side
+<img width="1800" height="838" alt="image" src="https://github.com/user-attachments/assets/03006e70-0c5a-430a-805e-8bba7b09a9c9" />
+
+<img width="1654" height="837" alt="image" src="https://github.com/user-attachments/assets/4ece8778-ccf2-414f-b3ec-57ae4349ae0b" />
+
 
 ## 6. Architecture
 
